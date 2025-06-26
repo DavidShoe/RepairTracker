@@ -63,7 +63,7 @@ public partial class GameRepairContext : DbContext
                 .IsFixedLength();
             entity.Property(e => e.UserId)
                 .HasMaxLength(450)
-                .HasColumnName(".UserId");
+                .HasColumnName("UserID");
             entity.Property(e => e.Zip).HasMaxLength(50);
 
             entity.HasOne(d => d.User).WithMany(p => p.Addresses)
@@ -174,7 +174,7 @@ public partial class GameRepairContext : DbContext
 
             entity.Property(e => e.ClientId)
                 .HasMaxLength(450)
-                .HasComment("Who brought this to our attention.  Most times will be same as AddressID")
+                .HasComment("Who brought this to our attention.  Most times will be same as OwnerID")
                 .HasColumnName("ClientID");
 
             entity.Property(e => e.GameId).HasColumnName("GameID");
@@ -187,7 +187,7 @@ public partial class GameRepairContext : DbContext
             entity.Property(e => e.UserId)
                 .HasMaxLength(450)
                 .HasComment("Lead tech")
-                .HasColumnName(".UserID");
+                .HasColumnName("UserID");
 
             entity.HasOne(d => d.Client).WithMany(p => p.RepairClients)
                 .HasForeignKey(d => d.ClientId)
@@ -197,6 +197,7 @@ public partial class GameRepairContext : DbContext
 
             entity.HasOne(d => d.Owner).WithMany(p => p.RepairOwners)
                 .HasForeignKey(d => d.OwnerId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Repairs_Owner_AspNetUsers");
 
             entity.HasOne(d => d.User).WithMany(p => p.Repairs)
@@ -214,7 +215,7 @@ public partial class GameRepairContext : DbContext
             entity.Property(e => e.UserId)
                 .HasMaxLength(450)
                 .HasComment("Who created this note")
-                .HasColumnName(".UserId");
+                .HasColumnName("UserID");
 
             entity.HasOne(d => d.Repair).WithMany(p => p.RepairNotes).HasForeignKey(d => d.RepairId);
 
@@ -262,7 +263,7 @@ public partial class GameRepairContext : DbContext
             entity.Property(e => e.RepairId).HasColumnName("RepairID");
             entity.Property(e => e.UserId)
                 .HasMaxLength(450)
-                .HasColumnName(".UserId");
+                .HasColumnName("UserID");
 
             entity.HasOne(d => d.Repair).WithMany(p => p.WallTimes).HasForeignKey(d => d.RepairId);
 
