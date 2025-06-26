@@ -25,28 +25,29 @@
         foreach (var user in Model.Users)
         {
             var userRoles = await UserManager.GetRolesAsync(user);
-    <tr>
-        <td>@user.UserName</td>
-        <td>@user.Email</td>
-        <td>
-            <form method="post" asp-page-handler="UpdateRoles">
-                <input type="hidden" name="userId" value="@user.Id" />
-                @foreach (IdentityRole role in Model.AllRoles)
-                {
-                    string name = role.Name ?? "No Role";
-                    var isChecked = userRoles.Contains(name);
-    <div class="form-check form-check-inline">
-        <input class="form-check-input" type="checkbox" name="selectedRoles" value="@role.Name" id="@user.Id-@role.Name" @(isChecked ? "checked" : string.Empty) />
-        <label class="form-check-label" for="@user.Id-@role.Name">@role.Name</label>
-    </div>
-                }
-                <button type="submit" class="btn btn-sm btn-primary ms-2">Update Roles</button>
-            </form>
-        </td>
-        <td>
-            <!-- Optionally, add more user actions here -->
-        </td>
-    </tr>
+            <tr>
+                <form method="post">
+                    <td>@user.UserName</td>
+                    <td>@user.Email</td>
+                    <td>
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        @foreach (IdentityRole role in Model.AllRoles)
+                        {
+                            string name = role.Name ?? "No Role";
+                            var isChecked = userRoles.Contains(name);
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="selectedRoles" value="@role.Name" id="@user.Id-@role.Name" @(isChecked ? "checked" : string.Empty) />
+                            <label class="form-check-label" for="@user.Id-@role.Name">@role.Name</label>
+                        </div>
+                        }
+                    </td>
+                    <td>
+                        <button type="submit" class="btn btn-sm btn-primary ms-2" asp-page-handler="UpdateRoles">Update Roles</button>
+                        <button type="submit" class="btn btn-sm btn-primary ms-2" asp-page-handler="ExpirePassword">Expire Password</button>
+                    </td>
+                </form>
+
+            </tr>
         }
     }
     </tbody>
