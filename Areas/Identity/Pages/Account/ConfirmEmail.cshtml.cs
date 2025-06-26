@@ -46,7 +46,12 @@ namespace RepairTracker.Areas.Identity.Pages.Account
 
             code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
             var result = await _userManager.ConfirmEmailAsync(user, code);
-            StatusMessage = result.Succeeded ? "Thank you for confirming your email." : "Error confirming your email.";
+            if (result.Succeeded)
+            {
+                // Once confirmed they are a guest user.
+                await _userManager.AddToRoleAsync(user, "Guest");
+            }
+            StatusMessage = result.Succeeded ? "Thank you for confirming your email. You are now a Guest user" : "Error confirming your email.";
             return Page();
         }
     }

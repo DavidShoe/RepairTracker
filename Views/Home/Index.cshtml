@@ -22,7 +22,7 @@
 
 <div class="text-center">
     <h1 class="display-4">Room Of Doom</h1>
-    <p class="lead">Welcome to the Room of Doom, where you can manage your repair backlog.</p>
+    <p class="lead">Welcome to the Room of Doom.</p>
 </div>
 
 @if (!string.IsNullOrEmpty(sessionExpired) && sessionExpired == "true")
@@ -43,6 +43,17 @@
         <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Login">Login with your account</a>
     }
 </div>
+
+<div>
+    @if (User.IsInRole("Guest"))
+    {
+        <p>You currently have guest access privileges.  You can view the repair logs.  If you would like to submit an item for repair you will need to complete registration.</p>
+        <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Manage/Index">Register</a>
+    }
+
+</div>
+
+
 
 @if (User.IsInRole("Tech"))
 {
