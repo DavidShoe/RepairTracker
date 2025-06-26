@@ -10,23 +10,23 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace RepairTracker.Controllers
 {
-    [Authorize(Roles = "Owner,Client")]
-    public class OwnersController : Controller
+    [Authorize(Roles = "Address,Client")]
+    public class AddressesController : Controller
     {
         private readonly GameRepairContext _context;
 
-        public OwnersController(GameRepairContext context)
+        public AddressesController(GameRepairContext context)
         {
             _context = context;
         }
 
-        // GET: Owners
-        public async Task<IActionResult> OwnersIndex()
+        // GET: Addresses
+        public async Task<IActionResult> AddressesIndex()
         {
-            return View(await _context.Owners.ToListAsync());
+            return View(await _context.Addresses.ToListAsync());
         }
 
-        // GET: Owners/Details/5
+        // GET: Addresses/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -34,8 +34,8 @@ namespace RepairTracker.Controllers
                 return NotFound();
             }
 
-            var owner = await _context.Owners
-                .FirstOrDefaultAsync(m => m.OwnerId == id);
+            var owner = await _context.Addresses
+                .FirstOrDefaultAsync(m => m.AddressId == id);
             if (owner == null)
             {
                 return NotFound();
@@ -44,29 +44,29 @@ namespace RepairTracker.Controllers
             return View(owner);
         }
 
-        // GET: Owners/Create
+        // GET: Addresses/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Owners/Create
+        // POST: Addresses/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("OwnerId,OwnerName,ContactInfo")] Owner owner)
+        public async Task<IActionResult> Create([Bind("AddressId,AddressName,ContactInfo")] Address owner)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(owner);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(OwnersIndex));
+                return RedirectToAction(nameof(AddressesIndex));
             }
             return View(owner);
         }
 
-        // GET: Owners/Edit/5
+        // GET: Addresses/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -74,7 +74,7 @@ namespace RepairTracker.Controllers
                 return NotFound();
             }
 
-            var owner = await _context.Owners.FindAsync(id);
+            var owner = await _context.Addresses.FindAsync(id);
             if (owner == null)
             {
                 return NotFound();
@@ -82,14 +82,14 @@ namespace RepairTracker.Controllers
             return View(owner);
         }
 
-        // POST: Owners/Edit/5
+        // POST: Addresses/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("OwnerId,OwnerName,Password,UserName,Street,City,State,Zip,Email,Phone")] Owner owner)
+        public async Task<IActionResult> Edit(int id, [Bind("AddressId,AddressName,Password,UserName,Street,City,State,Zip,Email,Phone")] Address owner)
         {
-            if (id != owner.OwnerId)
+            if (id != owner.AddressId)
             {
                 return NotFound();
             }
@@ -103,7 +103,7 @@ namespace RepairTracker.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!OwnerExists(owner.OwnerId))
+                    if (!AddressExists(owner.AddressId))
                     {
                         return NotFound();
                     }
@@ -112,12 +112,12 @@ namespace RepairTracker.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(OwnersIndex));
+                return RedirectToAction(nameof(AddressesIndex));
             }
             return View(owner);
         }
 
-        // GET: Owners/Delete/5
+        // GET: Addresses/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -125,8 +125,8 @@ namespace RepairTracker.Controllers
                 return NotFound();
             }
 
-            var owner = await _context.Owners
-                .FirstOrDefaultAsync(m => m.OwnerId == id);
+            var owner = await _context.Addresses
+                .FirstOrDefaultAsync(m => m.AddressId == id);
             if (owner == null)
             {
                 return NotFound();
@@ -135,24 +135,24 @@ namespace RepairTracker.Controllers
             return View(owner);
         }
 
-        // POST: Owners/Delete/5
+        // POST: Addresses/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var owner = await _context.Owners.FindAsync(id);
+            var owner = await _context.Addresses.FindAsync(id);
             if (owner != null)
             {
-                _context.Owners.Remove(owner);
+                _context.Addresses.Remove(owner);
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(OwnersIndex));
+            return RedirectToAction(nameof(AddressesIndex));
         }
 
-        private bool OwnerExists(int id)
+        private bool AddressExists(int id)
         {
-            return _context.Owners.Any(e => e.OwnerId == id);
+            return _context.Addresses.Any(e => e.AddressId == id);
         }
     }
 }

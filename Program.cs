@@ -1,13 +1,14 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Configuration;
 using Microsoft.Extensions.Options;
+
 using RepairTracker.DBModels;
 using System.Collections;
 using System.Configuration;
 using System.Diagnostics;
-using Microsoft.AspNetCore.Identity;
 using RepairTracker.Areas.Identity.Data;
 
 internal class Program
@@ -82,7 +83,9 @@ internal class Program
         else
         {
             logger.LogDebug("I am in development");
-            connectionString = builder.Configuration["RepairTracker:ConnectionStrings:DevAzureConnection"];
+            connectionString = "server=DEVX1\\SQLEXPRESS01;database=RepairTrackerAzure; Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False";
+//            connectionString = "server=DEVX1//SQLEXPRESS01; Initial Catalog = RepairTrackerAzure; Integrated Security = True; Trust Server Certificate = True";
+            //connectionString = builder.Configuration["RepairTracker:ConnectionStrings:DevAzureConnection"];
             //connectionString = builder.Configuration["RepairTracker:ConnectionStrings:ProdAzureConnection"];
 
             if (string.IsNullOrEmpty(connectionString))
@@ -129,7 +132,7 @@ internal class Program
         using (var scope = app.Services.CreateScope())
         {
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-            string[] roles = { "Admin", "Tech", "Owner", "Guest", "Client" };
+            string[] roles = { "Admin", "Tech", "Address", "Guest", "Client" };
             foreach (var role in roles)
             {
                 if (!roleManager.RoleExistsAsync(role).GetAwaiter().GetResult())
@@ -236,9 +239,8 @@ internal class Program
         }
 
         // Add the default administrator user if it doesn't exist
-
         string adminEmail = "David_Shoemaker@hotmail.com";
-        RepairTrackerUser adminUser = userManager.FindByEmailAsync(adminEmail).GetAwaiter().GetResult();
+        RepairTrackerUser? adminUser = userManager.FindByEmailAsync(adminEmail).GetAwaiter().GetResult();
         if (adminUser != null)
         {
             Console.WriteLine("Admin user already exists: " + adminUser.UserName);
@@ -271,16 +273,16 @@ internal class Program
         }
 
         //// Example: Log all Technicians and their linked IdentityUserId
-        //foreach (var tech in context.Technicians.ToList())
+        //foreach (var tech in context.UserIds.ToList())
         //{
         //    var user = userManager.FindByIdAsync(tech.IdentityUserId).GetAwaiter().GetResult();
         //    if (user != null)
         //    {
-        //        Console.WriteLine($"Technician: {tech.TechnicianName}, IdentityUserId: {tech.IdentityUserId}, UserName: {user.UserName}");
+        //        Console.WriteLine($"Technician: {tech.UserIdName}, IdentityUserId: {tech.IdentityUserId}, UserName: {user.UserName}");
         //    }
         //    else
         //    {
-        //        Console.WriteLine($"Technician: {tech.TechnicianName}, IdentityUserId: {tech.IdentityUserId} (NO USER FOUND)");
+        //        Console.WriteLine($"Technician: {tech.UserIdName}, IdentityUserId: {tech.IdentityUserId} (NO USER FOUND)");
         //    }
         //}
 

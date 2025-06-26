@@ -10,16 +10,16 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using RepairTracker.Areas.Identity.Data;
+using RepairTracker.DBModels;
 
 namespace RepairTracker.Areas.Identity.Pages.Account
 {
     public class ConfirmEmailChangeModel : PageModel
     {
-        private readonly UserManager<RepairTrackerUser> _userManager;
-        private readonly SignInManager<RepairTrackerUser> _signInManager;
+        private readonly UserManager<AspNetUser> _userManager;
+        private readonly SignInManager<AspNetUser> _signInManager;
 
-        public ConfirmEmailChangeModel(UserManager<RepairTrackerUser> userManager, SignInManager<RepairTrackerUser> signInManager)
+        public ConfirmEmailChangeModel(UserManager<AspNetUser> userManager, SignInManager<AspNetUser> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;

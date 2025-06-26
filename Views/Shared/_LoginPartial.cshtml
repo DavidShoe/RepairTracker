@@ -1,8 +1,9 @@
 @using Microsoft.AspNetCore.Identity
-@using RepairTracker.Areas.Identity.Data
+@using RepairTracker.DBModels
 
-@inject SignInManager<RepairTrackerUser> SignInManager
-@inject UserManager<RepairTrackerUser> UserManager
+
+@inject SignInManager<AspNetUser> SignInManager
+@inject UserManager<AspNetUser> UserManager
 
 <ul class="navbar-nav">
 @if (SignInManager.IsSignedIn(User))

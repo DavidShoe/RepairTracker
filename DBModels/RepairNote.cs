@@ -21,12 +21,12 @@ namespace RepairTracker.DBModels
 
         public DateTime NoteDate { get; set; }
 
-        public int TechnicianId { get; set; }
+        public string UserId { get; set; } = null!;
 
         public string? Note { get; set; }
 
         public virtual Repair Repair { get; set; } = null!;
 
-        public virtual Technician Technician { get; set; } = null!;
+        public virtual AspNetUser User { get; set; } = null!;
     }
 }

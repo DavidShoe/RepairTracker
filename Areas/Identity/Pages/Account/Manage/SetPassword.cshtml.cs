@@ -8,18 +8,20 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RepairTracker.Areas.Identity.Data;
+using RepairTracker.DBModels;
+
+
 
 namespace RepairTracker.Areas.Identity.Pages.Account.Manage
 {
     public class SetPasswordModel : PageModel
     {
-        private readonly UserManager<RepairTrackerUser> _userManager;
-        private readonly SignInManager<RepairTrackerUser> _signInManager;
+        private readonly UserManager<AspNetUser> _userManager;
+        private readonly SignInManager<AspNetUser> _signInManager;
 
         public SetPasswordModel(
-            UserManager<RepairTrackerUser> userManager,
-            SignInManager<RepairTrackerUser> signInManager)
+            UserManager<AspNetUser> userManager,
+            SignInManager<AspNetUser> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;

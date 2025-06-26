@@ -1,7 +1,7 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@using RepairTracker.Areas.Identity.Data
-@inject SignInManager<RepairTrackerUser> SignInManager
-@inject UserManager<RepairTrackerUser> UserManager
+
+@inject SignInManager<AspNetUser> SignInManager
+@inject UserManager<AspNetUser> UserManager
 @using RepairTracker.DBModels
 @inject RepairTracker.DBModels.GameRepairContext DbContext
 @using Microsoft.EntityFrameworkCore
@@ -10,11 +10,12 @@
     ViewData["Title"] = "Home Page";
     var sessionExpired = Context.Request.Query["sessionExpired"].ToString();
     string? userId = null;
-    int? techId = null;
+    string? techId = null;
+    // TODO: remove redundant techId, just use userId
     if (SignInManager.IsSignedIn(User))
     {
         userId = UserManager.GetUserId(User);
-        techId = DbContext.Technicians.FirstOrDefault(t => t.IdentityUserId == userId)?.TechnicianId;
+        techId = userId;
     }
 }
 
@@ -45,14 +46,14 @@
 @if (User.IsInRole("Tech"))
 {
     var activeRepairs = DbContext.Repairs
-        .Where(r => r.TechnicianId == techId && r.FinishedDate == null && r.StartDate != null)
+        .Where(r => r.UserId == techId && r.FinishedDate == null && r.StartDate != null)
         .Include(r => r.Game)
-        .Include(r => r.Owner)
+        .Include(r => r.Address)
         .ToList();
     var backlogRepairs = DbContext.Repairs
-        .Where(r => r.TechnicianId == techId && r.StartDate == null)
+        .Where(r => r.UserId == techId && r.StartDate == null)
         .Include(r => r.Game)
-        .Include(r => r.Owner)
+        .Include(r => r.Address)
         .ToList();
 
     <div class="text-center">
@@ -62,7 +63,7 @@
             <thead>
                 <tr>
                     <th>Game</th>
-                    <th>Owner</th>
+                    <th>Address</th>
                     <th>Received Date</th>
                     <th>Start Date</th>
                 </tr>
@@ -70,9 +71,12 @@
             <tbody>
             @foreach (var repair in activeRepairs)
             {
+                    // Todo: fix addressId to get a real address name
+                    //var addressName = repair.Address?.AddressName ?? "N/A";
+
                 <tr>
                     <td>@repair.Game?.GameName</td>
-                    <td>@repair.Owner?.OwnerName</td>
+                    <td>@repair.AddressId</td>
                     <td>@repair.ReceivedDate</td>
                     <td>@repair.StartDate</td>
                 </tr>
@@ -84,7 +88,7 @@
             <thead>
                 <tr>
                     <th>Game</th>
-                    <th>Owner</th>
+                    <th>Address</th>
                     <th>Received Date</th>
                 </tr>
             </thead>
@@ -93,7 +97,7 @@
             {
                 <tr>
                     <td>@repair.Game?.GameName</td>
-                    <td>@repair.Owner?.OwnerName</td>
+                    <td>@repair.AddressId</td>
                     <td>@repair.ReceivedDate</td>
                 </tr>
             }
@@ -105,7 +109,7 @@
 @if (User.IsInRole("Admin"))
 {
     // For Admin: get all users with Guest role
-    List<RepairTrackerUser> guestUsers = new List<RepairTrackerUser>();
+    List<AspNetUser> guestUsers = new List<AspNetUser>();
     guestUsers = UserManager.Users
         .ToList()
         .Where(u => UserManager.GetRolesAsync(u).Result.Contains("Guest"))
@@ -133,4 +137,3 @@
     </table>
 </div>
 }
-</h3>

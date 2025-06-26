@@ -6,7 +6,7 @@
         {
             Guest = 0,
             Tech,
-            Owner,
+            Address,
             Admin,
             Client
         }

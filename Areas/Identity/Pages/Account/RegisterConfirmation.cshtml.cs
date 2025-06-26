@@ -11,17 +11,19 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using RepairTracker.Areas.Identity.Data;
+using RepairTracker.DBModels;
+
+
 
 namespace RepairTracker.Areas.Identity.Pages.Account
 {
     [AllowAnonymous]
     public class RegisterConfirmationModel : PageModel
     {
-        private readonly UserManager<RepairTrackerUser> _userManager;
+        private readonly UserManager<AspNetUser> _userManager;
         private readonly IEmailSender _sender;
 
-        public RegisterConfirmationModel(UserManager<RepairTrackerUser> userManager, IEmailSender sender)
+        public RegisterConfirmationModel(UserManager<AspNetUser> userManager, IEmailSender sender)
         {
             _userManager = userManager;
             _sender = sender;

@@ -1,4 +1,4 @@
-﻿@model RepairTracker.DBModels.Technician
+﻿@model RepairTracker.Controllers.TechniciansViewModel
 
 @{
     ViewData["Title"] = "Create";
@@ -12,10 +12,11 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            Select the user to make a technician
             <div class="form-group">
-                <label asp-for="TechnicianName" class="control-label"></label>
-                <input asp-for="TechnicianName" class="form-control" />
-                <span asp-validation-for="TechnicianName" class="text-danger"></span>
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="HourlyRate" class="control-label"></label>
@@ -23,9 +24,9 @@
                 <span asp-validation-for="HourlyRate" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="IdentityUserId" class="control-label">User</label>
-                <select asp-for="IdentityUserId" class="form-control" asp-items="ViewBag.IdentityUserId"></select>
-                <span asp-validation-for="IdentityUserId" class="text-danger"></span>
+                <label asp-for="UserId" class="control-label">User</label>
+                <select asp-for="UserId" class="form-control" asp-items="ViewBag.UserId"></select>
+                <span asp-validation-for="UserId" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />

@@ -17,24 +17,24 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
-using RepairTracker.Areas.Identity.Data;
+using RepairTracker.DBModels;
 
 namespace RepairTracker.Areas.Identity.Pages.Account
 {
     [AllowAnonymous]
     public class ExternalLoginModel : PageModel
     {
-        private readonly SignInManager<RepairTrackerUser> _signInManager;
-        private readonly UserManager<RepairTrackerUser> _userManager;
-        private readonly IUserStore<RepairTrackerUser> _userStore;
-        private readonly IUserEmailStore<RepairTrackerUser> _emailStore;
+        private readonly SignInManager<AspNetUser> _signInManager;
+        private readonly UserManager<AspNetUser> _userManager;
+        private readonly IUserStore<AspNetUser> _userStore;
+        private readonly IUserEmailStore<AspNetUser> _emailStore;
         private readonly IEmailSender _emailSender;
         private readonly ILogger<ExternalLoginModel> _logger;
 
         public ExternalLoginModel(
-            SignInManager<RepairTrackerUser> signInManager,
-            UserManager<RepairTrackerUser> userManager,
-            IUserStore<RepairTrackerUser> userStore,
+            SignInManager<AspNetUser> signInManager,
+            UserManager<AspNetUser> userManager,
+            IUserStore<AspNetUser> userStore,
             ILogger<ExternalLoginModel> logger,
             IEmailSender emailSender)
         {
@@ -207,27 +207,27 @@ namespace RepairTracker.Areas.Identity.Pages.Account
             return Page();
         }
 
-        private RepairTrackerUser CreateUser()
+        private AspNetUser CreateUser()
         {
             try
             {
-                return Activator.CreateInstance<RepairTrackerUser>();
+                return Activator.CreateInstance<AspNetUser>();
             }
             catch
             {
-                throw new InvalidOperationException($"Can't create an instance of '{nameof(RepairTrackerUser)}'. " +
-                    $"Ensure that '{nameof(RepairTrackerUser)}' is not an abstract class and has a parameterless constructor, or alternatively " +
+                throw new InvalidOperationException($"Can't create an instance of '{nameof(AspNetUser)}'. " +
+                    $"Ensure that '{nameof(AspNetUser)}' is not an abstract class and has a parameterless constructor, or alternatively " +
                     $"override the external login page in /Areas/Identity/Pages/Account/ExternalLogin.cshtml");
             }
         }
 
-        private IUserEmailStore<RepairTrackerUser> GetEmailStore()
+        private IUserEmailStore<AspNetUser> GetEmailStore()
         {
             if (!_userManager.SupportsUserEmail)
             {
                 throw new NotSupportedException("The default UI requires a user store with email support.");
             }
-            return (IUserEmailStore<RepairTrackerUser>)_userStore;
+            return (IUserEmailStore<AspNetUser>)_userStore;
         }
     }
 }

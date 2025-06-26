@@ -35,8 +35,8 @@ namespace RepairTracker.Controllers
         {
             var repair = await _context.Repairs
             .Include(r => r.Game)
-            .Include(r => r.Owner)
-            .Include(r => r.Technician)
+            .Include(r => r.Address)
+            .Include(r => r.UserId)
             .Include(Game => Game.RepairNotes)
             .Include(Game => Game.RepairParts)
             .ThenInclude(rp => rp.Part)
@@ -52,8 +52,8 @@ namespace RepairTracker.Controllers
             // Include related data for active repairs
             var repairs = _context.Repairs
                 .Include(r => r.Game)
-                .Include(r => r.Owner)
-                .Include(r => r.Technician)
+                .Include(r => r.Address)
+                .Include(r => r.UserId)
                 .ToList();
 
             var activeRepairs = repairs.Where(r => (r.FinishedDate == null && r.StartDate != null)).ToList();
@@ -141,27 +141,32 @@ namespace RepairTracker.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddOwner(string ownerName)
+        public IActionResult AddAddress(string userId, string type)
         {
-            Debug.WriteLine("AddOwner called with OwnerName: " + ownerName);
+            Debug.WriteLine($"AddAddress called with ID: {userId} Type: {type}");
 
-            if (string.IsNullOrEmpty(ownerName))
+            if (string.IsNullOrEmpty(userId))
             {
-                return BadRequest("Owner name is required.");
+                return BadRequest("Address userId is required.");
             }
 
-            // Check to see if the Owner already exists
-            var Owner = _context.Owners.FirstOrDefault(g => g.OwnerName == ownerName);
-            if (Owner != null)
+            if (string.IsNullOrEmpty(type))
             {
-                return BadRequest("Owner already exists.");
+                return BadRequest("Address type is required.");
             }
 
-            var newOwner = new Owner { OwnerName = ownerName };
-            _context.Owners.Add(newOwner);
+            // Check to see if the Address already exists
+            var Address = _context.Addresses.FirstOrDefault(g => (g.UserId == userId && g.Type == type));
+            if (Address != null)
+            {
+                return BadRequest("Address already exists.");
+            }
+
+            var newAddress = new Address { UserId = userId, Type = type};
+            _context.Addresses.Add(newAddress);
             _context.SaveChanges();
 
-            return Json(new { OwnerId = newOwner.OwnerId, OwnerName = newOwner.OwnerName });
+            return Json(new { AddressId = newAddress.AddressId, Type = newAddress.Type});
         }
 
 
@@ -170,8 +175,8 @@ namespace RepairTracker.Controllers
         public IActionResult Create()
         {
             ViewData["GameNames"] = new SelectList(_context.Games, "GameId", "GameName");
-            ViewData["OwnerNames"] = new SelectList(_context.Owners, "OwnerId", "OwnerName");
-            ViewData["TechnicianNames"] = new SelectList(_context.Technicians, "TechnicianId", "TechnicianName");
+            ViewData["AddressNames"] = new SelectList(_context.Addresses, "AddressId", "AddressName");
+            ViewData["TechnicianNames"] = new SelectList(_context.AspNetUsers, "TechnicianId", "TechnicianName");
             return View();
         }
 
@@ -180,7 +185,7 @@ namespace RepairTracker.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("RepairId,GameId,TechnicianId,FinishedDate,ReceivedDate,OwnerId,StartDate,CustomerStates")] Repair repair)
+        public async Task<IActionResult> Create([Bind("RepairId,GameId,TechnicianId,FinishedDate,ReceivedDate,AddressId,StartDate,CustomerStates")] Repair repair)
         {
             Debug.WriteLine("Create called with repair: " + repair);
             if (ModelState.IsValid)
@@ -191,8 +196,8 @@ namespace RepairTracker.Controllers
             }
 
             ViewData["GameId"] = new SelectList(_context.Games, "GameId", "GameId", repair.GameId);
-            ViewData["OwnerId"] = new SelectList(_context.Owners, "OwnerId", "OwnerId", repair.OwnerId);
-            ViewData["TechnicianId"] = new SelectList(_context.Technicians, "TechnicianId", "TechnicianId", repair.TechnicianId);
+            ViewData["AddressId"] = new SelectList(_context.Addresses, "AddressId", "AddressId", repair.AddressId);
+            ViewData["TechnicianId"] = new SelectList(_context.AspNetUsers, "TechnicianId", "TechnicianId", repair.UserId);
             return View(repair);
         }
 
@@ -210,8 +215,8 @@ namespace RepairTracker.Controllers
                 return NotFound();
             }
             ViewData["GameId"] = new SelectList(_context.Games, "GameId", "GameName", repair.GameId);
-            ViewData["OwnerId"] = new SelectList(_context.Owners, "OwnerId", "OwnerName", repair.OwnerId);
-            ViewData["TechnicianId"] = new SelectList(_context.Technicians, "TechnicianId", "TechnicianName", repair.TechnicianId);
+            ViewData["AddressId"] = new SelectList(_context.Addresses, "AddressId", "AddressName", repair.AddressId);
+            ViewData["TechnicianId"] = new SelectList(_context.AspNetUsers, "TechnicianId", "TechnicianName", repair.UserId);
             return View(repair);
         }
 
@@ -220,7 +225,7 @@ namespace RepairTracker.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("RepairId,GameId,TechnicianId,FinishedDate,ReceivedDate,OwnerId,StartDate,CustomerStates")] Repair repair)
+        public async Task<IActionResult> Edit(int id, [Bind("RepairId,GameId,TechnicianId,FinishedDate,ReceivedDate,AddressId,StartDate,CustomerStates")] Repair repair)
         {
             if (id != repair.RepairId)
             {
@@ -248,8 +253,8 @@ namespace RepairTracker.Controllers
                 return RedirectToAction(nameof(RepairsIndex));
             }
             ViewData["GameId"] = new SelectList(_context.Games, "GameId", "GameId", repair.GameId);
-            ViewData["OwnerId"] = new SelectList(_context.Owners, "OwnerId", "OwnerId", repair.OwnerId);
-            ViewData["TechnicianId"] = new SelectList(_context.Technicians, "TechnicianId", "TechnicianId", repair.TechnicianId);
+            ViewData["AddressId"] = new SelectList(_context.Addresses, "AddressId", "AddressId", repair.AddressId);
+            ViewData["TechnicianId"] = new SelectList(_context.AspNetUsers, "TechnicianId", "TechnicianId", repair.UserId);
             return View(repair);
         }
 
@@ -372,7 +377,7 @@ namespace RepairTracker.Controllers
 
                 // Add a new note
                 var note = new RepairNote(repairId);
-                note.TechnicianId = 1;
+                note.UserId = repair.UserId;
                 note.Note = "Add note content";
                 note.NoteDate = DateTime.Now;
                 repair.RepairNotes.Add(note);

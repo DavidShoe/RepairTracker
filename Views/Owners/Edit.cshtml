@@ -1,10 +1,10 @@
-﻿@model RepairTracker.DBModels.Owner
+﻿@model RepairTracker.DBModels.Address
 
 @{
-    ViewData["Title"] = "Edit Owner";
+    ViewData["Title"] = "Edit Address";
 }
 
-<h1>Edit Owner</h1>
+<h1>Edit Address</h1>
 
 <hr />
 <div class="row">
@@ -14,23 +14,14 @@
                 To be able submit an item for repair you must completely fill out your contact information.
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="OwnerId" />
+            <input type="hidden" asp-for="AddressId" />
             <div class="form-group row">
                 <div class="col-md-2 text-right">
-                    <label asp-for="OwnerName" class="control-label"></label>
+                    <label asp-for="Type" class="control-label"></label>
                 </div>
                 <div class="col-md-10">
-                    <input asp-for="OwnerName" class="form-control" />
-                    <span asp-validation-for="OwnerName" class="text-danger"></span>
-                </div>
-            </div>
-            <div class="form-group row">
-                <div class="col-md-2 text-right">
-                    <label asp-for="UserName" class="control-label"></label>
-                </div>
-                <div class="col-md-10">
-                    <input asp-for="UserName" class="form-control" />
-                    <span asp-validation-for="UserName" class="text-danger"></span>
+                    <input asp-for="Type" class="form-control" />
+                    <span asp-validation-for="Type" class="text-danger"></span>
                 </div>
             </div>
             <div class="form-group row">
@@ -88,7 +79,7 @@
 </div>
 
 <div>
-    <a asp-action="OwnersIndex">Back to List</a>
+    <a asp-action="AddressesIndex">Back to List</a>
 </div>
 
 @section Scripts {

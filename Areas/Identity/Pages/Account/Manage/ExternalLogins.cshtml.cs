@@ -11,20 +11,22 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RepairTracker.Areas.Identity.Data;
+using RepairTracker.DBModels;
+
+
 
 namespace RepairTracker.Areas.Identity.Pages.Account.Manage
 {
     public class ExternalLoginsModel : PageModel
     {
-        private readonly UserManager<RepairTrackerUser> _userManager;
-        private readonly SignInManager<RepairTrackerUser> _signInManager;
-        private readonly IUserStore<RepairTrackerUser> _userStore;
+        private readonly UserManager<AspNetUser> _userManager;
+        private readonly SignInManager<AspNetUser> _signInManager;
+        private readonly IUserStore<AspNetUser> _userStore;
 
         public ExternalLoginsModel(
-            UserManager<RepairTrackerUser> userManager,
-            SignInManager<RepairTrackerUser> signInManager,
-            IUserStore<RepairTrackerUser> userStore)
+            UserManager<AspNetUser> userManager,
+            SignInManager<AspNetUser> signInManager,
+            IUserStore<AspNetUser> userStore)
         {
             _userManager = userManager;
             _signInManager = signInManager;
@@ -70,7 +72,7 @@ namespace RepairTracker.Areas.Identity.Pages.Account.Manage
                 .ToList();
 
             string passwordHash = null;
-            if (_userStore is IUserPasswordStore<RepairTrackerUser> userPasswordStore)
+            if (_userStore is IUserPasswordStore<AspNetUser> userPasswordStore)
             {
                 passwordHash = await userPasswordStore.GetPasswordHashAsync(user, HttpContext.RequestAborted);
             }

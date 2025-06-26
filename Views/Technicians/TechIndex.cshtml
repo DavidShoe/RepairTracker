@@ -1,4 +1,4 @@
-﻿@model IEnumerable<RepairTracker.DBModels.Technician>
+﻿@model IEnumerable<RepairTracker.Controllers.TechniciansViewModel>
 
 @{
     ViewData["Title"] = "Index";
@@ -7,13 +7,13 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">Hire New</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.TechnicianName)
+                @Html.DisplayNameFor(model => model.Name)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.HourlyRate)
@@ -26,7 +26,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.TechnicianName)
+                @Html.DisplayFor(modelItem => item.Name)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.HourlyRate)
@@ -37,10 +37,10 @@
                     *@            </td>
 
             <td>
-                <a asp-action="Edit" asp-route-id="@item.TechnicianId">Edit</a>
+                <a asp-action="Edit" asp-route-id="@item.UserId">Edit</a>
 @*                 |
-                <a asp-action="Details" asp-route-id="@item.TechnicianId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.TechnicianId">Delete</a>
+                <a asp-action="Details" asp-route-id="@item.UserId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.UserId">Delete</a>
  *@            </td>
         </tr>
 }

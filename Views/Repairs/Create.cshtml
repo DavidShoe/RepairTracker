@@ -21,16 +21,16 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="OwnerId" class="control-label"></label>
+                <label asp-for="AddressId" class="control-label"></label>
                 <div class="d-flex align-items-center">
-                    <select asp-for="OwnerId" class="form-control" asp-items="ViewBag.OwnerNames"></select>
-                    <button type="button" id="AddOwner" class="btn btn-secondary ml-2">Add Owner</button>
+                    <select asp-for="AddressId" class="form-control" asp-items="ViewBag.AddressNames"></select>
+                    <button type="button" id="AddAddress" class="btn btn-secondary ml-2">Add Address</button>
                 </div>
             </div>
 
             <div class="form-group">
-                <label asp-for="TechnicianId" class="control-label"></label>
-                <select asp-for="TechnicianId" class ="form-control" asp-items="ViewBag.TechnicianNames"></select>
+                <label asp-for="UserId" class="control-label"></label>
+                <select asp-for="UserId" class ="form-control" asp-items="ViewBag.UserIdNames"></select>
             </div>
 
             <div class="form-group">
@@ -93,23 +93,23 @@
     </div>
 </div>
 
-<!-- Owner Modal -->
-<div class="modal" id="addOwnerModal" tabindex="-1" role="dialog" aria-labelledby="addOwnerModalLabel" aria-hidden="true">
+<!-- Address Modal -->
+<div class="modal" id="addAddressModal" tabindex="-1" role="dialog" aria-labelledby="addAddressModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="addOwnerModalLabel">Add New Owner</h5>
+                <h5 class="modal-title" id="addAddressModalLabel">Add New Address</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <form id="addOwnerForm">
+                <form id="addAddressForm">
                     <div class="form-group">
-                        <label for="OwnerName">Owner Name</label>
-                        <input type="text" class="form-control" id="OwnerName" name="OwnerName" required />
+                        <label for="AddressName">Address Name</label>
+                        <input type="text" class="form-control" id="AddressName" name="AddressName" required />
                     </div>
-                    <button type="submit" class="btn btn-primary">Add Owner</button>
+                    <button type="submit" class="btn btn-primary">Add Address</button>
                 </form>
             </div>
         </div>
@@ -169,32 +169,32 @@
             });
 
             // Handle showing the owner addition modal
-            $("#AddOwner").click(function () {
-                console.log('#AddOwner clicked');
-                $('#addOwnerModal').modal('show');
+            $("#AddAddress").click(function () {
+                console.log('#AddAddress clicked');
+                $('#addAddressModal').modal('show');
             });
 
             // Handle the owner addition modal
-            $('#addOwnerForm').submit(function (event) {
-                console.log('#addOwnerForm.submit');
+            $('#addAddressForm').submit(function (event) {
+                console.log('#addAddressForm.submit');
                 event.preventDefault();
-                var ownerName = $('#OwnerName').val();
+                var ownerName = $('#AddressName').val();
 
                 $.ajax({
-                    url: '@Url.Action("AddOwner", "Repairs")',
+                    url: '@Url.Action("AddAddress", "Repairs")',
                     type: 'POST',
-                    data: { OwnerName: ownerName },
+                    data: { AddressName: ownerName },
                     success: function (response) {
-                        console.log('#addOwnerForm.submit success');
+                        console.log('#addAddressForm.submit success');
                         // Add the new owner to the dropdown list
                         var newOption = new Option(response.ownerName, response.ownerId, true, true);
-                        $('select[name="OwnerId"]').append(newOption).trigger('change');
+                        $('select[name="AddressId"]').append(newOption).trigger('change');
 
                         // Close the modal
-                        $('#addOwnerModal').modal('hide');
+                        $('#addAddressModal').modal('hide');
                     },
                     error: function () {
-                        console.log('#addOwnerForm.submit error');
+                        console.log('#addAddressForm.submit error');
                         alert('Error adding owner.');
                     }
                 });
