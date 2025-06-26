@@ -1,8 +1,9 @@
 @page
 @using Microsoft.AspNetCore.Identity
 @using RepairTracker.DBModels
+@using RepairTracker.Areas.Identity.Data
 
-@inject UserManager<AspNetUser> UserManager
+@inject UserManager<RepairTrackerUser> UserManager
 @inject RoleManager<IdentityRole> RoleManager
 @model UserManagementModel
 @{
@@ -23,7 +24,7 @@
     @{
         foreach (var user in Model.Users)
         {
-            var userRoles = UserManager.GetRolesAsync(user).GetAwaiter().GetResult();
+            var userRoles = await UserManager.GetRolesAsync(user);
     <tr>
         <td>@user.UserName</td>
         <td>@user.Email</td>

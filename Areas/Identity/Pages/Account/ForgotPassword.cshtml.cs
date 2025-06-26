@@ -13,16 +13,17 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using RepairTracker.Areas.Identity.Data;
 using RepairTracker.DBModels;
 
 namespace RepairTracker.Areas.Identity.Pages.Account
 {
     public class ForgotPasswordModel : PageModel
     {
-        private readonly UserManager<AspNetUser> _userManager;
+        private readonly UserManager<RepairTrackerUser> _userManager;
         private readonly IEmailSender _emailSender;
 
-        public ForgotPasswordModel(UserManager<AspNetUser> userManager, IEmailSender emailSender)
+        public ForgotPasswordModel(UserManager<RepairTrackerUser> userManager, IEmailSender emailSender)
         {
             _userManager = userManager;
             _emailSender = emailSender;

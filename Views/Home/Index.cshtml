@@ -1,7 +1,8 @@
 ﻿@using Microsoft.AspNetCore.Identity
+@using RepairTracker.Areas.Identity.Data
 
-@inject SignInManager<AspNetUser> SignInManager
-@inject UserManager<AspNetUser> UserManager
+@inject SignInManager<RepairTrackerUser> SignInManager
+@inject UserManager<RepairTrackerUser> UserManager
 @using RepairTracker.DBModels
 @inject RepairTracker.DBModels.GameRepairContext DbContext
 @using Microsoft.EntityFrameworkCore
@@ -48,12 +49,10 @@
     var activeRepairs = DbContext.Repairs
         .Where(r => r.UserId == techId && r.FinishedDate == null && r.StartDate != null)
         .Include(r => r.Game)
-        .Include(r => r.Address)
         .ToList();
     var backlogRepairs = DbContext.Repairs
         .Where(r => r.UserId == techId && r.StartDate == null)
         .Include(r => r.Game)
-        .Include(r => r.Address)
         .ToList();
 
     <div class="text-center">
@@ -76,7 +75,6 @@
 
                 <tr>
                     <td>@repair.Game?.GameName</td>
-                    <td>@repair.AddressId</td>
                     <td>@repair.ReceivedDate</td>
                     <td>@repair.StartDate</td>
                 </tr>
@@ -88,7 +86,6 @@
             <thead>
                 <tr>
                     <th>Game</th>
-                    <th>Address</th>
                     <th>Received Date</th>
                 </tr>
             </thead>
@@ -97,7 +94,6 @@
             {
                 <tr>
                     <td>@repair.Game?.GameName</td>
-                    <td>@repair.AddressId</td>
                     <td>@repair.ReceivedDate</td>
                 </tr>
             }
@@ -109,7 +105,7 @@
 @if (User.IsInRole("Admin"))
 {
     // For Admin: get all users with Guest role
-    List<AspNetUser> guestUsers = new List<AspNetUser>();
+    List<RepairTrackerUser> guestUsers = new List<RepairTrackerUser>();
     guestUsers = UserManager.Users
         .ToList()
         .Where(u => UserManager.GetRolesAsync(u).Result.Contains("Guest"))

@@ -12,18 +12,19 @@ using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using RepairTracker.DBModels;
+using RepairTracker.Areas.Identity.Data;
 
 namespace RepairTracker.Areas.Identity.Pages.Account
 {
     public class LoginWith2faModel : PageModel
     {
-        private readonly SignInManager<AspNetUser> _signInManager;
-        private readonly UserManager<AspNetUser> _userManager;
+        private readonly SignInManager<RepairTrackerUser> _signInManager;
+        private readonly UserManager<RepairTrackerUser> _userManager;
         private readonly ILogger<LoginWith2faModel> _logger;
 
         public LoginWith2faModel(
-            SignInManager<AspNetUser> signInManager,
-            UserManager<AspNetUser> userManager,
+            SignInManager<RepairTrackerUser> signInManager,
+            UserManager<RepairTrackerUser> userManager,
             ILogger<LoginWith2faModel> logger)
         {
             _signInManager = signInManager;

@@ -33,12 +33,18 @@
             @Html.DisplayFor(model => model.StartDate)
         </dd>
 
-
         <dt class="col-md-2 right-aligned-text">
-            @Html.DisplayNameFor(model => model.Address)
+            @Html.DisplayNameFor(model => model.Client)
         </dt>
         <dd class="col-md-4">
-            @Html.DisplayFor(model => model.Address)
+            @Html.DisplayFor(model => model.Client)
+        </dd>
+
+        <dt class="col-md-2 right-aligned-text">
+            @Html.DisplayNameFor(model => model.Owner)
+        </dt>
+        <dd class="col-md-4">
+            @Html.DisplayFor(model => model.Owner)
         </dd>
         @if (@Model.FinishedDate is not null)
         {

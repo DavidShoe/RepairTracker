@@ -35,7 +35,7 @@ namespace RepairTracker.Controllers
         {
             var repair = await _context.Repairs
             .Include(r => r.Game)
-            .Include(r => r.Address)
+            .Include(r => r.OwnerId)
             .Include(r => r.UserId)
             .Include(Game => Game.RepairNotes)
             .Include(Game => Game.RepairParts)
@@ -52,7 +52,7 @@ namespace RepairTracker.Controllers
             // Include related data for active repairs
             var repairs = _context.Repairs
                 .Include(r => r.Game)
-                .Include(r => r.Address)
+                .Include(r => r.OwnerId)
                 .Include(r => r.UserId)
                 .ToList();
 
@@ -196,7 +196,7 @@ namespace RepairTracker.Controllers
             }
 
             ViewData["GameId"] = new SelectList(_context.Games, "GameId", "GameId", repair.GameId);
-            ViewData["AddressId"] = new SelectList(_context.Addresses, "AddressId", "AddressId", repair.AddressId);
+            ViewData["OwnerId"] = new SelectList(_context.AspNetUsers, "OwnerId", "OwnerId", repair.OwnerId);
             ViewData["TechnicianId"] = new SelectList(_context.AspNetUsers, "TechnicianId", "TechnicianId", repair.UserId);
             return View(repair);
         }
@@ -215,7 +215,7 @@ namespace RepairTracker.Controllers
                 return NotFound();
             }
             ViewData["GameId"] = new SelectList(_context.Games, "GameId", "GameName", repair.GameId);
-            ViewData["AddressId"] = new SelectList(_context.Addresses, "AddressId", "AddressName", repair.AddressId);
+            ViewData["OwnerId"] = new SelectList(_context.AspNetUsers, "OwnerId", "OwnerId", repair.OwnerId);
             ViewData["TechnicianId"] = new SelectList(_context.AspNetUsers, "TechnicianId", "TechnicianName", repair.UserId);
             return View(repair);
         }
@@ -253,7 +253,7 @@ namespace RepairTracker.Controllers
                 return RedirectToAction(nameof(RepairsIndex));
             }
             ViewData["GameId"] = new SelectList(_context.Games, "GameId", "GameId", repair.GameId);
-            ViewData["AddressId"] = new SelectList(_context.Addresses, "AddressId", "AddressId", repair.AddressId);
+            ViewData["OwnerId"] = new SelectList(_context.AspNetUsers, "OwnerId", "OwnerId", repair.OwnerId);
             ViewData["TechnicianId"] = new SelectList(_context.AspNetUsers, "TechnicianId", "TechnicianId", repair.UserId);
             return View(repair);
         }

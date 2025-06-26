@@ -2,20 +2,21 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using RepairTracker.Areas.Identity.Data;
 using RepairTracker.DBModels;
 
 
 public class UserManagementModel : PageModel
 {
-    private readonly UserManager<AspNetUser> _userManager;
+    private readonly UserManager<RepairTrackerUser> _userManager;
     private readonly RoleManager<IdentityRole> _roleManager;
 
-    public UserManagementModel(UserManager<AspNetUser> userManager, RoleManager<IdentityRole> roleManager)
+    public UserManagementModel(UserManager<RepairTrackerUser> userManager, RoleManager<IdentityRole> roleManager)
     {
         _userManager = userManager;
         _roleManager = roleManager;
     }
-    public List<AspNetUser> Users { get; set; } = new();
+    public List<RepairTrackerUser> Users { get; set; } = new();
     public List<IdentityRole> AllRoles { get; set; } = new();
 
     public void T()

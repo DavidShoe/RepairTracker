@@ -10,9 +10,6 @@
                 @Html.DisplayNameFor(model => model[0].Game)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model[0].Address)
-            </th>
-            <th>
                 @Html.DisplayNameFor(model => model[0].ReceivedDate)
             </th>
             @if (mode == "Active")
@@ -39,9 +36,6 @@
             <tr>
                 <td>
                     @Html.DisplayFor(modelItem => item.Game.GameName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Address)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.ReceivedDate)

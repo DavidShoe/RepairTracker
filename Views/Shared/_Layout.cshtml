@@ -1,8 +1,9 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @using RepairTracker.DBModels
+@using RepairTracker.Areas.Identity.Data
 
-@inject SignInManager<AspNetUser> SignInManager
-@inject UserManager<AspNetUser> UserManager
+@inject SignInManager<RepairTrackerUser> SignInManager
+@inject UserManager<RepairTrackerUser> UserManager
 
 <!DOCTYPE html>
 <html lang="en">

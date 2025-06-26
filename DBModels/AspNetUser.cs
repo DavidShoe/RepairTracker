@@ -45,6 +45,8 @@ public partial class AspNetUser
 
     public virtual ICollection<Repair> RepairClients { get; set; } = new List<Repair>();
 
+    public virtual ICollection<Repair> RepairOwners { get; set; } = new List<Repair>();
+
     public virtual ICollection<RepairNote> RepairNotes { get; set; } = new List<RepairNote>();
 
     public virtual ICollection<Repair> RepairAddresses { get; set; } = new List<Repair>();

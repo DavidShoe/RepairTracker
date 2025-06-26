@@ -11,6 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 using Azure.Identity;
 using System.CodeDom;
 using System.Diagnostics;
+using RepairTracker.Areas.Identity.Data;
 
 
 namespace RepairTracker.Controllers
@@ -48,9 +49,9 @@ namespace RepairTracker.Controllers
     public class TechniciansController : Controller
     {
         private readonly GameRepairContext _context;
-        private readonly UserManager<AspNetUser> _userManager;
+        private readonly UserManager<RepairTrackerUser> _userManager;
 
-        public TechniciansController(GameRepairContext context, UserManager<AspNetUser> userManager)
+        public TechniciansController(GameRepairContext context, UserManager<RepairTrackerUser> userManager)
         {
             _context = context;
             _userManager = userManager;

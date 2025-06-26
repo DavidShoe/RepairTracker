@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
+using RepairTracker.Areas.Identity.Data;
 using RepairTracker.DBModels;
 
 
@@ -17,13 +18,13 @@ namespace RepairTracker.Areas.Identity.Pages.Account
 {
     public class LoginWithRecoveryCodeModel : PageModel
     {
-        private readonly SignInManager<AspNetUser> _signInManager;
-        private readonly UserManager<AspNetUser> _userManager;
+        private readonly SignInManager<RepairTrackerUser> _signInManager;
+        private readonly UserManager<RepairTrackerUser> _userManager;
         private readonly ILogger<LoginWithRecoveryCodeModel> _logger;
 
         public LoginWithRecoveryCodeModel(
-            SignInManager<AspNetUser> signInManager,
-            UserManager<AspNetUser> userManager,
+            SignInManager<RepairTrackerUser> signInManager,
+            UserManager<RepairTrackerUser> userManager,
             ILogger<LoginWithRecoveryCodeModel> logger)
         {
             _signInManager = signInManager;

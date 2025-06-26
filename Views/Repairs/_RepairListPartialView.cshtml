@@ -10,7 +10,10 @@
                 @Html.DisplayNameFor(model => model[0].Game)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model[0].Address)
+                @Html.DisplayNameFor(model => model[0].Client)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].Owner)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model[0].ReceivedDate)
@@ -41,7 +44,10 @@
                     @Html.DisplayFor(modelItem => item.Game.GameName)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Address)
+                    @Html.DisplayFor(modelItem => item.Client)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Owner)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.ReceivedDate)

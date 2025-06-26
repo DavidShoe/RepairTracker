@@ -15,15 +15,16 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using RepairTracker.DBModels;
+using RepairTracker.Areas.Identity.Data;
 
 namespace RepairTracker.Areas.Identity.Pages.Account
 {
     public class LoginModel : PageModel
     {
-        private readonly SignInManager<AspNetUser> _signInManager;
+        private readonly SignInManager<RepairTrackerUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
 
-        public LoginModel(SignInManager<AspNetUser> signInManager, ILogger<LoginModel> logger)
+        public LoginModel(SignInManager<RepairTrackerUser> signInManager, ILogger<LoginModel> logger)
         {
             _signInManager = signInManager;
             _logger = logger;
