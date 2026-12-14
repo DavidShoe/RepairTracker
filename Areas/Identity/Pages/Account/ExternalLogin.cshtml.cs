@@ -119,7 +119,7 @@ namespace RepairTracker.Areas.Identity.Pages.Account
             {
                 // Check if email is confirmed before allowing login
                 var user = await _userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
-                if (user != null && !_userManager.IsEmailConfirmedAsync(user).GetAwaiter().GetResult())
+                if (user != null && !await _userManager.IsEmailConfirmedAsync(user))
                 {
                     ErrorMessage = "You must confirm your email before you can log in.";
 

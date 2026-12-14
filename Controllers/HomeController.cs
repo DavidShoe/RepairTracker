@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using RepairTracker.DBModels;
 using RepairTracker.Models;
@@ -55,9 +56,10 @@ namespace RepairTracker.Controllers
             return View(activeRepairs);
         }
 
+        [AllowAnonymous]
         public IActionResult Privacy()
         {
-            return View();
+            return Redirect("/privacy");
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

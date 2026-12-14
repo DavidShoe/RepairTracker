@@ -34,6 +34,11 @@ public class SessionCheckMiddleware
                 currentPath.StartsWith("/js") ||
                 currentPath.StartsWith("/lib") ||
                 currentPath.StartsWith("/images") ||
+                currentPath.Equals("/privacy") ||
+                currentPath.Equals("/terms") ||
+                currentPath.Equals("/data-deletion") ||
+                currentPath.Equals("/datadeletion") ||
+                currentPath.Equals("/home/privacy") ||
                 currentPath.Equals("/home/index") ||
                 currentPath.Equals("/")
             )

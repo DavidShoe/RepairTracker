@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -105,6 +106,68 @@ internal class Program
         builder.Services.AddDefaultIdentity<RepairTrackerUser>(options => options.SignIn.RequireConfirmedAccount = true)
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<RepairTrackerIdentityContext>();
+
+        var microsoftClientId = builder.Configuration["Authentication:Microsoft:ClientId"];
+        var microsoftClientSecret = builder.Configuration["Authentication:Microsoft:ClientSecret"];
+        var facebookAppId = builder.Configuration["Authentication:Facebook:AppId"];
+        var facebookAppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+        var emailEndpoint = builder.Configuration["Email:CommunicationServicesEndpoint"];
+        var emailSenderAddress = builder.Configuration["Email:SenderAddress"];
+
+        if (builder.Environment.IsProduction())
+        {
+            var requiredSettings = new Dictionary<string, string?>
+            {
+                ["Authentication:Microsoft:ClientId"] = microsoftClientId,
+                ["Authentication:Microsoft:ClientSecret"] = microsoftClientSecret,
+                ["Authentication:Facebook:AppId"] = facebookAppId,
+                ["Authentication:Facebook:AppSecret"] = facebookAppSecret,
+                ["Email:CommunicationServicesEndpoint"] = emailEndpoint,
+                ["Email:SenderAddress"] = emailSenderAddress
+            };
+
+            var missingSettings = requiredSettings
+                .Where(setting => string.IsNullOrWhiteSpace(setting.Value))
+                .Select(setting => setting.Key)
+                .ToArray();
+
+            if (missingSettings.Length > 0)
+            {
+                throw new InvalidOperationException(
+                    $"Production authentication/email configuration is incomplete. Set: {string.Join(", ", missingSettings)}");
+            }
+        }
+
+        var authentication = builder.Services.AddAuthentication();
+        if (!string.IsNullOrWhiteSpace(microsoftClientId) && !string.IsNullOrWhiteSpace(microsoftClientSecret))
+        {
+            authentication.AddMicrosoftAccount(options =>
+            {
+                options.ClientId = microsoftClientId;
+                options.ClientSecret = microsoftClientSecret;
+                options.AuthorizationEndpoint = "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize";
+                options.TokenEndpoint = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
+            });
+        }
+        else
+        {
+            logger.LogWarning("Microsoft account sign-in is disabled because its client ID or secret is not configured.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(facebookAppId) && !string.IsNullOrWhiteSpace(facebookAppSecret))
+        {
+            authentication.AddFacebook(options =>
+            {
+                options.AppId = facebookAppId;
+                options.AppSecret = facebookAppSecret;
+            });
+        }
+        else
+        {
+            logger.LogWarning("Facebook sign-in is disabled because its app ID or secret is not configured.");
+        }
+
+        builder.Services.AddSingleton<IEmailSender, AcsEmailSender>();
 
         // Add services to the container.
         builder.Services.AddControllersWithViews(
