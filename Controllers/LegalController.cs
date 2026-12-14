@@ -36,6 +36,9 @@ public sealed class LegalController : Controller
     public Task<IActionResult> DataDeletionAlias(CancellationToken cancellationToken) =>
         RenderDocumentAsync("DataDeletion.md", "Data Deletion Instructions", cancellationToken);
 
+    [HttpGet("/about")]
+    public IActionResult About() => View("~/Views/Legal/About.cshtml");
+
     private async Task<IActionResult> RenderDocumentAsync(
         string fileName,
         string title,
