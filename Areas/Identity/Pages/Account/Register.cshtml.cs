@@ -19,6 +19,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using RepairTracker.Areas.Identity.Data;
+using RepairTracker.DBModels;
+
+
 
 namespace RepairTracker.Areas.Identity.Pages.Account
 {

@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
+using RepairTracker.DBModels;
 using RepairTracker.Areas.Identity.Data;
 
 namespace RepairTracker.Areas.Identity.Pages.Account
@@ -118,7 +119,7 @@ namespace RepairTracker.Areas.Identity.Pages.Account
             {
                 // Check if email is confirmed before allowing login
                 var user = await _userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
-                if (user != null && !_userManager.IsEmailConfirmedAsync(user).GetAwaiter().GetResult())
+                if (user != null && !await _userManager.IsEmailConfirmedAsync(user))
                 {
                     ErrorMessage = "You must confirm your email before you can log in.";
 

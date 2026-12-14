@@ -1,5 +1,6 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @using RepairTracker.Areas.Identity.Data
+
 @inject SignInManager<RepairTrackerUser> SignInManager
 @inject UserManager<RepairTrackerUser> UserManager
 @using RepairTracker.DBModels
@@ -10,17 +11,18 @@
     ViewData["Title"] = "Home Page";
     var sessionExpired = Context.Request.Query["sessionExpired"].ToString();
     string? userId = null;
-    int? techId = null;
+    string? techId = null;
+    // TODO: remove redundant techId, just use userId
     if (SignInManager.IsSignedIn(User))
     {
         userId = UserManager.GetUserId(User);
-        techId = DbContext.Technicians.FirstOrDefault(t => t.IdentityUserId == userId)?.TechnicianId;
+        techId = userId;
     }
 }
 
 <div class="text-center">
     <h1 class="display-4">Room Of Doom</h1>
-    <p class="lead">Welcome to the Room of Doom, where you can manage your repair backlog.</p>
+    <p class="lead">Welcome to the Room of Doom.</p>
 </div>
 
 @if (!string.IsNullOrEmpty(sessionExpired) && sessionExpired == "true")
@@ -42,17 +44,26 @@
     }
 </div>
 
+<div>
+    @if (User.IsInRole("Guest"))
+    {
+        <p>You currently have guest access privileges.  You can view the repair logs.  If you would like to submit an item for repair you will need to complete registration.</p>
+        <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Manage/Index">Register</a>
+    }
+
+</div>
+
+
+
 @if (User.IsInRole("Tech"))
 {
     var activeRepairs = DbContext.Repairs
-        .Where(r => r.TechnicianId == techId && r.FinishedDate == null && r.StartDate != null)
+        .Where(r => r.UserId == techId && r.FinishedDate == null && r.StartDate != null)
         .Include(r => r.Game)
-        .Include(r => r.Owner)
         .ToList();
     var backlogRepairs = DbContext.Repairs
-        .Where(r => r.TechnicianId == techId && r.StartDate == null)
+        .Where(r => r.UserId == techId && r.StartDate == null)
         .Include(r => r.Game)
-        .Include(r => r.Owner)
         .ToList();
 
     <div class="text-center">
@@ -62,7 +73,7 @@
             <thead>
                 <tr>
                     <th>Game</th>
-                    <th>Owner</th>
+                    <th>Address</th>
                     <th>Received Date</th>
                     <th>Start Date</th>
                 </tr>
@@ -70,9 +81,11 @@
             <tbody>
             @foreach (var repair in activeRepairs)
             {
+                    // Todo: fix addressId to get a real address name
+                    //var addressName = repair.Address?.AddressName ?? "N/A";
+
                 <tr>
                     <td>@repair.Game?.GameName</td>
-                    <td>@repair.Owner?.OwnerName</td>
                     <td>@repair.ReceivedDate</td>
                     <td>@repair.StartDate</td>
                 </tr>
@@ -84,7 +97,6 @@
             <thead>
                 <tr>
                     <th>Game</th>
-                    <th>Owner</th>
                     <th>Received Date</th>
                 </tr>
             </thead>
@@ -93,7 +105,6 @@
             {
                 <tr>
                     <td>@repair.Game?.GameName</td>
-                    <td>@repair.Owner?.OwnerName</td>
                     <td>@repair.ReceivedDate</td>
                 </tr>
             }
@@ -133,4 +144,3 @@
     </table>
 </div>
 }
-</h3>

@@ -1,3 +1,5 @@
+@using RepairTracker.Areas.Identity.Data
+
 @inject SignInManager<RepairTrackerUser> SignInManager
 @{
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();

@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
+using RepairTracker.DBModels;
 using RepairTracker.Areas.Identity.Data;
 
 namespace RepairTracker.Areas.Identity.Pages.Account
@@ -104,7 +105,7 @@ namespace RepairTracker.Areas.Identity.Pages.Account
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
-            returnUrl = Url.Content("~/");
+            returnUrl ??= Url.Content("~/");
 
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
@@ -112,7 +113,7 @@ namespace RepairTracker.Areas.Identity.Pages.Account
             {
                 // Check if user exists and is confirmed
                 var user = await _signInManager.UserManager.FindByNameAsync(Input.UserName);
-                if (user != null && !_signInManager.UserManager.IsEmailConfirmedAsync(user).GetAwaiter().GetResult())
+                if (user != null && !await _signInManager.UserManager.IsEmailConfirmedAsync(user))
                 {
                     ModelState.AddModelError(string.Empty, "You must confirm your email before you can log in.");
                     return Page();

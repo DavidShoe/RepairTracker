@@ -1,13 +1,15 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Configuration;
 using Microsoft.Extensions.Options;
+
 using RepairTracker.DBModels;
 using System.Collections;
 using System.Configuration;
 using System.Diagnostics;
-using Microsoft.AspNetCore.Identity;
 using RepairTracker.Areas.Identity.Data;
 
 internal class Program
@@ -82,7 +84,9 @@ internal class Program
         else
         {
             logger.LogDebug("I am in development");
-            connectionString = builder.Configuration["RepairTracker:ConnectionStrings:DevAzureConnection"];
+            connectionString = "server=DEVX1\\SQLEXPRESS01;database=RepairTrackerAzure; Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False";
+//            connectionString = "server=DEVX1//SQLEXPRESS01; Initial Catalog = RepairTrackerAzure; Integrated Security = True; Trust Server Certificate = True";
+            //connectionString = builder.Configuration["RepairTracker:ConnectionStrings:DevAzureConnection"];
             //connectionString = builder.Configuration["RepairTracker:ConnectionStrings:ProdAzureConnection"];
 
             if (string.IsNullOrEmpty(connectionString))
@@ -102,6 +106,68 @@ internal class Program
         builder.Services.AddDefaultIdentity<RepairTrackerUser>(options => options.SignIn.RequireConfirmedAccount = true)
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<RepairTrackerIdentityContext>();
+
+        var microsoftClientId = builder.Configuration["Authentication:Microsoft:ClientId"];
+        var microsoftClientSecret = builder.Configuration["Authentication:Microsoft:ClientSecret"];
+        var facebookAppId = builder.Configuration["Authentication:Facebook:AppId"];
+        var facebookAppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+        var emailEndpoint = builder.Configuration["Email:CommunicationServicesEndpoint"];
+        var emailSenderAddress = builder.Configuration["Email:SenderAddress"];
+
+        if (builder.Environment.IsProduction())
+        {
+            var requiredSettings = new Dictionary<string, string?>
+            {
+                ["Authentication:Microsoft:ClientId"] = microsoftClientId,
+                ["Authentication:Microsoft:ClientSecret"] = microsoftClientSecret,
+                ["Authentication:Facebook:AppId"] = facebookAppId,
+                ["Authentication:Facebook:AppSecret"] = facebookAppSecret,
+                ["Email:CommunicationServicesEndpoint"] = emailEndpoint,
+                ["Email:SenderAddress"] = emailSenderAddress
+            };
+
+            var missingSettings = requiredSettings
+                .Where(setting => string.IsNullOrWhiteSpace(setting.Value))
+                .Select(setting => setting.Key)
+                .ToArray();
+
+            if (missingSettings.Length > 0)
+            {
+                throw new InvalidOperationException(
+                    $"Production authentication/email configuration is incomplete. Set: {string.Join(", ", missingSettings)}");
+            }
+        }
+
+        var authentication = builder.Services.AddAuthentication();
+        if (!string.IsNullOrWhiteSpace(microsoftClientId) && !string.IsNullOrWhiteSpace(microsoftClientSecret))
+        {
+            authentication.AddMicrosoftAccount(options =>
+            {
+                options.ClientId = microsoftClientId;
+                options.ClientSecret = microsoftClientSecret;
+                options.AuthorizationEndpoint = "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize";
+                options.TokenEndpoint = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
+            });
+        }
+        else
+        {
+            logger.LogWarning("Microsoft account sign-in is disabled because its client ID or secret is not configured.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(facebookAppId) && !string.IsNullOrWhiteSpace(facebookAppSecret))
+        {
+            authentication.AddFacebook(options =>
+            {
+                options.AppId = facebookAppId;
+                options.AppSecret = facebookAppSecret;
+            });
+        }
+        else
+        {
+            logger.LogWarning("Facebook sign-in is disabled because its app ID or secret is not configured.");
+        }
+
+        builder.Services.AddSingleton<IEmailSender, AcsEmailSender>();
 
         // Add services to the container.
         builder.Services.AddControllersWithViews(
@@ -236,9 +302,8 @@ internal class Program
         }
 
         // Add the default administrator user if it doesn't exist
-
         string adminEmail = "David_Shoemaker@hotmail.com";
-        RepairTrackerUser adminUser = userManager.FindByEmailAsync(adminEmail).GetAwaiter().GetResult();
+        RepairTrackerUser? adminUser = userManager.FindByEmailAsync(adminEmail).GetAwaiter().GetResult();
         if (adminUser != null)
         {
             Console.WriteLine("Admin user already exists: " + adminUser.UserName);
@@ -271,16 +336,16 @@ internal class Program
         }
 
         //// Example: Log all Technicians and their linked IdentityUserId
-        //foreach (var tech in context.Technicians.ToList())
+        //foreach (var tech in context.UserIds.ToList())
         //{
         //    var user = userManager.FindByIdAsync(tech.IdentityUserId).GetAwaiter().GetResult();
         //    if (user != null)
         //    {
-        //        Console.WriteLine($"Technician: {tech.TechnicianName}, IdentityUserId: {tech.IdentityUserId}, UserName: {user.UserName}");
+        //        Console.WriteLine($"Technician: {tech.UserIdName}, IdentityUserId: {tech.IdentityUserId}, UserName: {user.UserName}");
         //    }
         //    else
         //    {
-        //        Console.WriteLine($"Technician: {tech.TechnicianName}, IdentityUserId: {tech.IdentityUserId} (NO USER FOUND)");
+        //        Console.WriteLine($"Technician: {tech.UserIdName}, IdentityUserId: {tech.IdentityUserId} (NO USER FOUND)");
         //    }
         //}
 

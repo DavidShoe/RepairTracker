@@ -1,4 +1,4 @@
-﻿@model RepairTracker.DBModels.Owner
+﻿@model RepairTracker.DBModels.Address
 
 @{
     ViewData["Title"] = "Details";
@@ -7,18 +7,18 @@
 <h1>Details</h1>
 
 <div>
-    <h4>Owner</h4>
+    <h4>Address</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OwnerName)
+            @Html.DisplayNameFor(model => model.Type)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OwnerName)
+            @Html.DisplayFor(model => model.Type)
         </dd>
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.OwnerId">Edit</a> |
-    <a asp-action="OwnersIndex">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model?.AddressId">Edit</a> |
+    <a asp-action="AddressesIndex">Back to List</a>
 </div>

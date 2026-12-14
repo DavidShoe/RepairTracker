@@ -23,7 +23,8 @@
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         @Html.Hidden($"Repair.RepairId", Model.RepairId)
         @Html.Hidden($"Repair.GameId", Model.GameId)
-        @Html.Hidden($"Repair.TechnicianId", Model.TechnicianId)
+        @Html.Hidden($"Repair.UserId", Model.UserId)
+        @Html.Hidden($"Repair.ClientId", Model.ClientId)
         @Html.Hidden($"Repair.OwnerId", Model.OwnerId)
         @Html.Hidden($"Repair.ReceivedDate", Model.ReceivedDate)
         @Html.Hidden($"Repair.StartDate", Model.StartDate)

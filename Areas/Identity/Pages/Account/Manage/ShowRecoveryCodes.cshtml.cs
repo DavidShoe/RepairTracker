@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
-using RepairTracker.Areas.Identity.Data;
+
 
 namespace RepairTracker.Areas.Identity.Pages.Account.Manage
 {

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using RepairTracker.DBModels;
 using RepairTracker.Models;
@@ -31,12 +32,34 @@ namespace RepairTracker.Controllers
             // Use the session ID for logging or debugging
             Console.WriteLine($"Session ID: {sessionId}");
 
-            return View();
+            userName = "DavidShoe";
+            var techId = _context.AspNetUsers
+                .Where(u => u.UserName == userName)
+                .Select(u => u.Id)
+                .FirstOrDefault();
+
+            if (techId == null)
+            {
+                _logger.LogError($"User '{userName}' not found.");
+                return View("Error", new ErrorViewModel { RequestId = "User not found" });
+            }
+
+            var repairs = _context.Repairs.ToList();
+
+            var activeRepairs = _context.Repairs
+                .Where(r => r.UserId == techId && r.FinishedDate == null && r.StartDate != null)
+                .Include(r => r.Game)
+                .ToList();
+
+            ViewBag.ActiveRepairs = activeRepairs;
+
+            return View(activeRepairs);
         }
 
+        [AllowAnonymous]
         public IActionResult Privacy()
         {
-            return View();
+            return Redirect("/privacy");
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
