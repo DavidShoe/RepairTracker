@@ -35,7 +35,9 @@ public class SessionCheckMiddleware
                 currentPath.StartsWith("/lib") ||
                 currentPath.StartsWith("/images") ||
                 currentPath.Equals("/home/index") ||
-                currentPath.Equals("/")
+                currentPath.Equals("/home") ||
+                string.IsNullOrEmpty(currentPath) ||
+                currentPath.Equals("/repairs/repairlogs")
             )
             {
                 // Allow these pages

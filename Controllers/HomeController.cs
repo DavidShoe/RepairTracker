@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using RepairTracker.DBModels;
 using RepairTracker.Models;
@@ -17,6 +18,7 @@ namespace RepairTracker.Controllers
             _logger = logger;
         }
 
+        [AllowAnonymous]
         public IActionResult Index()
         {
             // Get the user name from the session
